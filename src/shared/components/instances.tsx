@@ -434,27 +434,22 @@ export class Instances extends Component<object, State> {
   modalDivRef = createRef<HTMLDialogElement>();
 
   initLocations(): Location[] {
-    const continents = instance_stats.stats.instance_details
-      .filter(i => Object.keys(i.geo_ip.continent).length !== 0)
-      .map(i => i.geo_ip.continent)
-      // Extract code and name
-      .map(i => [i.code, i.names?.en]);
-    const countries = instance_stats.stats.instance_details
-      .filter(i => Object.keys(i.geo_ip.country).length !== 0)
-      .map(i => i.geo_ip.country)
-      // Extract code and name
-      .map(i => [i.iso_code, i.names?.en]);
+    const details = instance_stats.stats.instance_details;
+    const withGeo = details.flatMap(i => (i.geo_ip ? [i.geo_ip] : []));
+
+    const continents = withGeo
+      .filter(g => Object.keys(g.continent).length !== 0)
+      .map(g => [g.continent.code, g.continent.names?.en]);
+    const countries = withGeo
+      .filter(g => Object.keys(g.country).length !== 0)
+      .map(g => [g.country.iso_code, g.country.names?.en]);
 
     // Merge countries and continents, remove those with undefined
     const concat = continents
       .concat(countries)
-      .flatMap(([code, name]): Location[] => {
-        if (code && name) {
-          return [{ code, name }];
-        } else {
-          return [];
-        }
-      })
+      .flatMap(([code, name]): Location[] =>
+        code && name ? [{ code, name }] : [],
+      )
       // for some reason this doesnt work with uniqueEntries()
       .reduce((acc, obj) => {
         const exist = acc.find(i => obj.code === i.code);
@@ -551,7 +546,7 @@ export class Instances extends Component<object, State> {
       instances = instances.filter(
         i =>
           i.geo_ip?.country.iso_code === code ||
-          i.geo_ip.continent.code === code,
+          i.geo_ip?.continent.code === code,
       );
     }
 
