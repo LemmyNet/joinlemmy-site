@@ -34,7 +34,7 @@ WORKDIR /app
 COPY lemmy-js-client-main lemmy-js-client
 WORKDIR /app/lemmy-js-client
 RUN npm install -g -f corepack && corepack enable pnpm
-RUN pnpm i -f
+RUN pnpm i
 RUN pnpm run docs
 RUN pnpm tsoa
 
