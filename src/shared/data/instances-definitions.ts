@@ -24,7 +24,7 @@ export interface InstanceStats {
 export interface InstanceDetails {
   domain: string;
   site_info: GetSiteResponse;
-  geo_ip: GeoIp;
+  geo_ip: GeoIp | null;
   communities?: object[];
 }
 
