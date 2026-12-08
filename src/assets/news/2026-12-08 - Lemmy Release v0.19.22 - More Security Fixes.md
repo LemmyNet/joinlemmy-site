@@ -1,23 +1,15 @@
-# Lemmy Release v0.19.22
-
-<!--
-- All commits since last release: https://github.com/LemmyNet/lemmy/compare/0.19.11...0.19.12-beta.8
-- You can also edit the cliff.toml, comment out the lines about ignore beta / rc , then run 
-- git cliff 0.19.5..0.19.6-beta.14 --github-token "MY_TOKEN_HERE"
-- no internal changes like refactoring or optimizations, that would be too confusing for nontechnical users
-- also dont list all the bug fixes, there are simply too many
-
--->
+# Lemmy Release v0.19.22 - More Security Fixes
 
 ## What is Lemmy?
 
-Lemmy is a self-hosted social link aggregation and discussion platform. It is completely free and open, and not controlled by any company. This means that there is no advertising, tracking, or secret algorithms. Content is organized into communities, so it is easy to subscribe to topics that you are interested in, and ignore others. Voting is used to bring the most interesting items to the top. 
+Lemmy is a self-hosted social link aggregation and discussion platform. It is completely free and open, and not controlled by any company. This means that there is no advertising, tracking, or secret algorithms. Content is organized into communities, so it is easy to subscribe to topics that you are interested in, and ignore others. Voting is used to bring the most interesting items to the top.
 
 ## Changes
 
 This release includes a severe security fix which allows remote instances to take over local communities. Thanks to Github users [@hina-kura49](https://github.com/hina-kura49), [@bodeadam](https://github.com/bodeadam), [@joemax-o360](https://github.com/joemax-o360), [@DogukanK](https://github.com/DogukanK), [@hgrgr](https://github.com/hgrgr) who all reported it independently. Details will be published one week after this release.
 
 Other minor security fixes:
+
 - [Old JWTs keep full API access for up to 7 days after an admin denies an approved registration](https://github.com/LemmyNet/lemmy/security/advisories/GHSA-79v6-6rr9-mqrm)
 - [Unauthenticated /sitemap.xml leaks LocalOnly-community and private-instance post URLs ](https://github.com/LemmyNet/lemmy/security/advisories/GHSA-gc7p-p3v2-xp2m)
 
@@ -39,7 +31,7 @@ If you need help with the upgrade, you can ask in our [support forum](https://le
 
 ## Thanks to everyone
 
-We'd like to thank our many contributors and users of Lemmy for coding, translating, testing, and helping find and fix bugs. We're glad many people find it useful and enjoyable enough to contribute. 
+We'd like to thank our many contributors and users of Lemmy for coding, translating, testing, and helping find and fix bugs. We're glad many people find it useful and enjoyable enough to contribute.
 
 ## Support development
 
